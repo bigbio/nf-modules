@@ -8,6 +8,32 @@ nextflow_process {
     tag "modules_bigbio"
     tag "onsite"
 
+    test("Should run LucXor algorithm (default)") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'test', mzml_id: 'test_sample' ],
+                    file(params.test_data['proteomics']['onsite']['mzml'], checkIfExists: true),
+                    file(params.test_data['proteomics']['onsite']['idparquet'], checkIfExists: true)
+                ]
+                """
+            }
+            params {
+                onsite_algorithm = 'lucxor'
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.versions).match("versions_lucxor")
+            assert process.out.ptm_in_id_onsite.size() == 1
+            assert process.out.log.size() == 1
+            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_lucxor.idparquet')
+        }
+    }
+
     test("Should run AScore algorithm") {
 
         when {
@@ -31,7 +57,6 @@ nextflow_process {
             assert snapshot(process.out.versions).match("versions_ascore")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
             assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_ascore.idparquet')
         }
     }
@@ -58,12 +83,11 @@ nextflow_process {
             assert snapshot(process.out.versions).match("versions_phosphors")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
             assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_phosphors.idparquet')
         }
     }
 
-    test("Should run LucXor algorithm") {
+    test("Should run all algorithms (3-in-1 merged)") {
 
         when {
             process {
@@ -76,17 +100,42 @@ nextflow_process {
                 """
             }
             params {
+                onsite_algorithm = 'all'
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.versions).match("versions_all")
+            assert process.out.ptm_in_id_onsite.size() == 1
+            assert process.out.log.size() == 1
+            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_all.idparquet')
+        }
+    }
+
+    test("Should run LucXor algorithm with idXML input") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'test', mzml_id: 'test_sample' ],
+                    file(params.test_data['proteomics']['onsite']['idxml_mzml'], checkIfExists: true),
+                    file(params.test_data['proteomics']['onsite']['idxml'], checkIfExists: true)
+                ]
+                """
+            }
+            params {
                 onsite_algorithm = 'lucxor'
             }
         }
 
         then {
             assert process.success
-            assert snapshot(process.out.versions).match("versions_lucxor")
+            assert snapshot(process.out.versions).match("versions_lucxor_idxml")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
-            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_lucxor.idparquet')
+            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_lucxor.idXML')
         }
     }
 
@@ -112,7 +161,6 @@ nextflow_process {
             assert snapshot(process.out.versions).match("versions_ascore_idxml")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
             assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_ascore.idXML')
         }
     }
@@ -139,12 +187,11 @@ nextflow_process {
             assert snapshot(process.out.versions).match("versions_phosphors_idxml")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
             assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_phosphors.idXML')
         }
     }
 
-    test("Should run LucXor algorithm with idXML input") {
+    test("Should run all algorithms with idXML input") {
 
         when {
             process {
@@ -157,17 +204,16 @@ nextflow_process {
                 """
             }
             params {
-                onsite_algorithm = 'lucxor'
+                onsite_algorithm = 'all'
             }
         }
 
         then {
             assert process.success
-            assert snapshot(process.out.versions).match("versions_lucxor_idxml")
+            assert snapshot(process.out.versions).match("versions_all_idxml")
             assert process.out.ptm_in_id_onsite.size() == 1
             assert process.out.log.size() == 1
-            // Check output file has correct naming
-            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_lucxor.idXML')
+            assert process.out.ptm_in_id_onsite[0][1].toString().endsWith('_all.idXML')
         }
     }
 
