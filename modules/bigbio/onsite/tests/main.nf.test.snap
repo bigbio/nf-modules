@@ -1,50 +1,110 @@
 {
-    "versions_phosphors": {
+    "versions_all": {
         "content": [
             [
-                "versions.yml:md5,bafdb21e8e35a3f6128f4b8fb2f17fa6"
+                "versions.yml:md5,85ff42ce4717562d1d8d058df03bc82e"
             ]
         ],
-        "timestamp": "2026-03-22T22:19:06.163312",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
-        }
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
+    },
+    "versions_all_idxml": {
+        "content": [
+            [
+                "versions.yml:md5,85ff42ce4717562d1d8d058df03bc82e"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
     },
     "versions_ascore": {
         "content": [
             [
-                "versions.yml:md5,e0bda208d6e29ca106d701db6ff8c6c9"
+                "versions.yml:md5,db7e86092bfce254efa4ecff627d27c0"
             ]
         ],
-        "timestamp": "2026-03-22T22:17:57.833213",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
-        }
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
     },
-    "versions_stub": {
+    "versions_ascore_idxml": {
         "content": [
             [
-                "versions.yml:md5,669fa42376f9ff6641abd22c67e507d6"
+                "versions.yml:md5,db7e86092bfce254efa4ecff627d27c0"
             ]
         ],
-        "timestamp": "2026-03-22T22:25:52.844037",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
-        }
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
     },
     "versions_lucxor": {
         "content": [
             [
-                "versions.yml:md5,669fa42376f9ff6641abd22c67e507d6"
+                "versions.yml:md5,000545269c0a34c6725ac7e6aa8763f2"
             ]
         ],
-        "timestamp": "2026-03-22T22:22:30.192671",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
-        }
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
+    },
+    "versions_lucxor_idxml": {
+        "content": [
+            [
+                "versions.yml:md5,000545269c0a34c6725ac7e6aa8763f2"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
+    },
+    "versions_phosphors": {
+        "content": [
+            [
+                "versions.yml:md5,744b15b52636de463e2cb24b740a93d5"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
+    },
+    "versions_phosphors_idxml": {
+        "content": [
+            [
+                "versions.yml:md5,744b15b52636de463e2cb24b740a93d5"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
+    },
+    "versions_stub": {
+        "content": [
+            [
+                "versions.yml:md5,000545269c0a34c6725ac7e6aa8763f2"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.8"
+        },
+        "timestamp": "2026-12-06T08:10:00.000000"
     }
 }

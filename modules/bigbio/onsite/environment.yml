@@ -1,6 +1,8 @@
+# onsite v0.1.0 is a pure-Rust CLI distributed via GHCR (ghcr.io/bigbio/onsite:0.1.0)
+# and prebuilt GitHub Release binaries (https://github.com/bigbio/onsite/releases/tag/v0.1.0).
+# Switch to `bioconda::onsite=0.1.0` once the Rust package is published to Bioconda.
 channels:
   - conda-forge
   - bioconda
-  - defaults
 dependencies:
-  - bioconda::pyonsite=0.0.5
+  - bioconda::onsite=0.1.0

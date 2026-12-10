@@ -180,19 +180,28 @@ jobs:
       - name: Download onsite test data directory
         if: matrix.module == 'bigbio/onsite'
         run: |
-          DIR="tests/data/onsite/Phospho_redissolve_final_01_clean_perc.idparquet"
+          DATA_DIR="tests/data/onsite"
+          DIR="$DATA_DIR/Phospho_redissolve_final_01_clean_perc.idparquet"
           mkdir -p "$DIR"
-          BASE_URL="https://ftp.pride.ebi.ac.uk/pub/databases/pride/resources/proteomes/quantms-ci-github/onsite/Phospho_redissolve_final_01_clean_perc.idparquet"
+          ROOT_URL="https://ftp.pride.ebi.ac.uk/pub/databases/pride/resources/proteomes/quantms-ci-github/onsite"
+          BASE_URL="$ROOT_URL/Phospho_redissolve_final_01_clean_perc.idparquet"
           for f in psms.parquet proteins.parquet protein_groups.parquet search_params.parquet; do
             echo "Downloading $f ..."
-            curl -sL -o "$DIR/$f" "$BASE_URL/$f"
+            curl -fSL --retry 5 --retry-all-errors --retry-delay 5 -o "$DIR/$f" "$BASE_URL/$f"
           done
-          ls -lh "$DIR"
+          for f in Phospho_redissolve_final_01.mzML 1.mzML 1_consensus_fdr_filter_pep.idXML; do
+            echo "Downloading $f ..."
+            curl -fSL --retry 5 --retry-all-errors --retry-delay 5 -o "$DATA_DIR/$f" "$ROOT_URL/$f"
+          done
+          ls -lh "$DATA_DIR" "$DIR"
 
       - name: Run nf-test for ${{ matrix.module }}
         env:
           PROFILE: ${{ matrix.profile }}
+          ONSITE_MZML_PATH: ${{ github.workspace }}/tests/data/onsite/Phospho_redissolve_final_01.mzML
           ONSITE_IDPARQUET_PATH: ${{ github.workspace }}/tests/data/onsite/Phospho_redissolve_final_01_clean_perc.idparquet
+          ONSITE_IDXML_PATH: ${{ github.workspace }}/tests/data/onsite/1_consensus_fdr_filter_pep.idXML
+          ONSITE_IDXML_MZML_PATH: ${{ github.workspace }}/tests/data/onsite/1.mzML
         run: |
           MODULE_PATH="${{ matrix.module }}"
           TEST_FILE="modules/${MODULE_PATH}/tests/main.nf.test"
